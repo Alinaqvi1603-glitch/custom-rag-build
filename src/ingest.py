@@ -21,7 +21,8 @@ if __name__ == "__main__":
     # Example usage
     filepath = 'data/source_docs/faq.txt'  # Replace with your document path
     content = load_document(filepath)
-    chunks = chunk_document(content)
+    chunks = chunk_document(content, chunk_size=100, overlap=20)
     
     for i, chunk in enumerate(chunks):
         print(f"Chunk {i+1}:\n{chunk}\n{'-'*40}")
+
