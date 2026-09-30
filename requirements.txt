@@ -1,0 +1,7 @@
+## openai
+## anthropic
+## chromadb
+## python-dotenv
+## tiktoken
+## ragas
+## pandas
