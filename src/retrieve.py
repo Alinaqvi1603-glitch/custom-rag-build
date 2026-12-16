@@ -11,7 +11,7 @@ def retrieve_relevant_chunks(query, n_results=3):
     return results['documents'][0], results['distances'][0]  # Return the list of relevant document chunks
 
 if __name__ == "__main__":
-    query = "Can I order food on Monday?"
+    query ="Do you sell sushi?"
     relevant_chunks, distances = retrieve_relevant_chunks(query)
 
     print(f"Questiion: {query}\n")
