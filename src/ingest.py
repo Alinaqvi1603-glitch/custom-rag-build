@@ -6,6 +6,15 @@ def load_document(filepath):
         content = file.read()
     return content
 
+def chunk_by_qa(text):
+        """Splits an FAQ into one chunk per Q&A pair (pairs are separated by a blank line)."""
+        chunks = []
+        qa_pairs = text.strip().split('\n\n')  # Split by double newlines
+        for pair in qa_pairs:
+            if pair.strip():  # Ensure the pair is not empty
+                chunks.append(pair.strip())
+        return chunks
+
 def chunk_document(content, chunk_size=400, overlap=50):
     """Splits the document content into chunks of specified size with overlap."""
     chunks = []
@@ -25,4 +34,6 @@ if __name__ == "__main__":
     
     for i, chunk in enumerate(chunks):
         print(f"Chunk {i+1}:\n{chunk}\n{'-'*40}")
+
+        
 
