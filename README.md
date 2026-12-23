@@ -24,14 +24,37 @@ python src/store.py
 python src/retrieve.py
 ```
 
-To try your own question, change `query` at the bottom of `src/retrieve.py`. The default one asks about something the restaurant doesn't sell, to see what comes back when there is no right answer.
+`src/retrieve.py` runs a few example questions, including some the FAQ can't answer, to see what comes back when there is no right answer. Add your own to the lists at the bottom.
+
+If you edit the FAQ, delete the `chroma_db` folder before running `src/store.py` again.
+
+## Results
+
+I tested retrieval with 32 customer questions, each matched to the FAQ entries that answer it.
+
+| | Before | After |
+|---|---|---|
+| Right entry first | 25/32 (78%) | 28/32 (88%) |
+| Right entry in the top 3 | 31/32 | 32/32 |
+
+The fix was in the data, not the code. "Where are you located?" was matching the delivery entry, because the FAQ said "Where is Paras Ruoka located?" and customers say "you". Rewording the entries the way customers talk fixed it. Changing how the chunks were embedded, for example using only the question, did not beat the original setup.
+
+It's a small test set, and I reworded the FAQ after seeing some of the misses, so treat the numbers as a guide.
+
+A distance cutoff won't be enough to say "I don't know". Some questions the FAQ can't answer score closer than some it can.
+
+To run the test:
+
+```bash
+python eval/retrieval_eval.py
+```
 
 ## Status
 
-Working: chunking, embeddings, storage, retrieval.
+Working: chunking, embeddings, storage, retrieval and a retrieval test.
 
 Next:
 
 - LLM answers based on the retrieved chunks
-- a distance cutoff, so it can say "I don't know"
-- evaluation with RAGAS, and a comparison with the platform's own knowledge base
+- a way to say "I don't know", using the prompt as well as a distance cutoff
+- evaluation of the answers with RAGAS, and a comparison with the platform's own knowledge base

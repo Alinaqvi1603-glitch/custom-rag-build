@@ -11,11 +11,32 @@ def retrieve_relevant_chunks(query, n_results=3):
     return results['documents'][0], results['distances'][0]  # Return the list of relevant document chunks
 
 if __name__ == "__main__":
-    query ="Do you sell sushi?"
-    relevant_chunks, distances = retrieve_relevant_chunks(query)
+    answerable = [
+        "Can I order food on Monday?",
+        "Do you deliver?",
+        "Do you cater weddings?",
+        "Can you set up a buffet for my event?",
+        "How long ahead do I order a whole lamb?",
+        "What is your phone number?",
+        "Are you open late on Saturday?",
+        "Where are you located?",
+        "Is the food halal?",
+    ]
+    not_in_faq = [
+        "Do you sell sushi?",
+        "Do you have parking?",
+        "Do you have gluten-free options?",
+        "How much does a large pizza cost?",
+    ]
 
-    print(f"Questiion: {query}\n")
-    for chunk, distance in zip(relevant_chunks, distances):
-        print(f"Distance: {distance:.4f}")
-        print(chunk)
-        print("-" * 40)
+    print("IN FAQ")
+    for q in answerable:
+        chunks, distances = retrieve_relevant_chunks(q, n_results=1)
+        matched = chunks[0].splitlines()[0]
+        print(f"{distances[0]:.4f}  {q}  ->  {matched}")
+
+    print("\nNOT IN FAQ")
+    for q in not_in_faq:
+        chunks, distances = retrieve_relevant_chunks(q, n_results=1)
+        matched = chunks[0].splitlines()[0]
+        print(f"{distances[0]:.4f}  {q}  ->  {matched}")
